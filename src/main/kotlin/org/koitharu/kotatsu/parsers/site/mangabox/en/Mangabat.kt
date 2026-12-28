@@ -72,7 +72,9 @@ internal class Mangabat(context: MangaLoaderContext) :
             val tagKey = (tagCriterion?.values?.firstOrNull() as? MangaTag)?.key
                 ?: (tagCriterion?.values?.firstOrNull() as? String)
 
-            val baseUrl = tagKey ?: "https://$domain/genre/all"
+            // Tags from the filter hold a name, those from the page of a manga a whole address
+            val genre = tagKey?.substringAfterLast("/genre/") ?: "all"
+            val baseUrl = "https://$domain/genre/$genre"
 
             val sortParam = when (query.order ?: SortOrder.UPDATED) {
                 SortOrder.POPULARITY -> "topview"
